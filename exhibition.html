@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#070308">
-  <meta name="description" content="越黒リタ / CROVEIL の作品と偶然に出会う夢幻展示室。">
+  <meta name="description" content="越黒リタ / CROVEIL の作品と偶然に出会う夢幻展示室。世界観やテーマからも作品を探せます。">
   <title>EXHIBITION — 越黒リタ</title>
   <link rel="icon" href="icons/favicon.ico?v=566" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="exhibition-room.css?v=2900">
+  <link rel="stylesheet" href="exhibition-worldview.css?v=91">
 </head>
 <body>
   <header class="ex-header ex-header-minimal">
@@ -18,7 +19,6 @@
     <button id="reshuffle" class="header-shuffle" type="button">RESHUFFLE</button>
     <a href="archive.html">ARCHIVE →</a>
   </header>
-
   <main>
     <section class="ex-hero ex-hero-artonly" aria-label="Random album exhibition">
       <div class="ex-curtain ex-curtain-left"></div>
@@ -26,28 +26,46 @@
       <div class="ex-glass"></div>
       <div class="ex-stars"></div>
       <div id="hero-scatter" class="scatter scatter-hero" aria-label="Random album wall"></div>
+      <a class="ew-jump" href="#worldview-exhibition"><span>WORLDVIEW SEARCH</span><small>世界観から探す ↓</small></a>
       <div class="scroll-cue">SCROLL <i></i></div>
     </section>
-
     <section class="gallery-chamber chamber-rita gallery-chamber-artonly" aria-label="Koshikuro Rita exhibition">
       <div id="scatter-rita" class="scatter scatter-room" aria-label="Koshikuro Rita random albums"></div>
     </section>
-
     <section class="gallery-chamber chamber-croveil gallery-chamber-artonly" aria-label="CROVEIL exhibition">
       <div id="scatter-croveil" class="scatter scatter-room" aria-label="CROVEIL random albums"></div>
     </section>
-
     <section class="gallery-chamber chamber-crossfade gallery-chamber-artonly" aria-label="Mixed exhibition">
       <div id="scatter-mixed" class="scatter scatter-room scatter-room-tall" aria-label="Mixed random albums"></div>
       <div class="ex-end-links">
         <button id="reshuffle-bottom" type="button">RESHUFFLE AGAIN</button>
+        <a href="#worldview-exhibition">WORLDVIEW SEARCH ↓</a>
         <a href="archive.html">VIEW ALL ARCHIVE →</a>
         <a href="lyrics.html">SEARCH LYRICS →</a>
       </div>
     </section>
+    <section id="worldview-exhibition" class="ew-room" aria-labelledby="ew-heading">
+      <header class="ew-heading"><p>THEMATIC EXHIBITION</p><h2 id="ew-heading">WORLDVIEW SEARCH</h2><p lang="ja">あなたの惹かれる世界から、音楽を探す。</p></header>
+      <div id="ew-featured" class="ew-featured" aria-label="テーマから探す"></div>
+      <div class="ew-controls">
+        <label for="ew-query">アルバム名・曲名・テーマ</label>
+        <div class="ew-search"><input id="ew-query" type="search" placeholder="例：仮面舞踏会、タロット、アリス"><button id="ew-clear" type="button">クリア</button></div>
+        <div class="ew-filters"><div role="group" aria-label="作品の種類" id="ew-modes"><button data-mode="all" aria-pressed="true">すべて</button><button data-mode="album" aria-pressed="false">アルバム</button><button data-mode="track" aria-pressed="false">楽曲</button></div><label class="ew-artist">アーティスト <select id="ew-artist"><option value="all">ALL</option><option value="越黒リタ">越黒リタ</option><option value="CROVEIL">CROVEIL</option></select></label></div>
+        <div id="ew-selected" class="ew-tags" aria-label="選択中のタグ"></div>
+        <details id="ew-tag-details"><summary>すべてのテーマタグ</summary><div id="ew-tags" class="ew-tags"></div></details>
+        <p class="ew-hint">複数のタグを選択すると、すべてに該当する作品を表示します。</p>
+        <div class="ew-actions"><button id="ew-shuffle" type="button">✧ テーマ内でRESHUFFLE</button><button id="ew-reset-order" type="button" hidden>通常表示に戻す</button></div>
+      </div>
+      <p id="ew-status" role="status" aria-live="polite">作品を読み込み中…</p>
+      <div id="ew-results"></div>
+      <noscript>世界観検索にはJavaScriptが必要です。</noscript>
+      <footer class="ew-footer"><a href="#top" id="ew-back-top">↑ RANDOM EXHIBITION</a><a href="archive.html">VIEW ALL ARCHIVE →</a><a href="lyrics.html">SEARCH LYRICS →</a></footer>
+    </section>
   </main>
-
   <script src="albums.js?v=2900"></script><script src="albums-extra.js?v=4900"></script>
   <script src="exhibition-room.js?v=2900"></script>
+  <script src="album-worldview.js?v=91"></script>
+  <script src="track-worldview.js?v=91"></script>
+  <script src="exhibition-worldview.js?v=91"></script>
 </body>
 </html>
