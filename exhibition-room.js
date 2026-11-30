@@ -91,7 +91,8 @@
     });
     return {slots,height};
   }
-  function renderFiltered(pool){
+  function renderFiltered(pool,related=[]){
+    const relatedMap=new Map(related.map(r=>[r.album.id,r.reason]));
     const mobile=matchMedia('(max-width:900px)').matches;
     // 48 albums fit in four rooms even on mobile; future catalogs get extra rooms.
     const capacity=mobile?12:16;
@@ -105,7 +106,15 @@
       const chunk=pool.slice(k*capacity,(k+1)*capacity);
       const {slots,height}=filteredSlots(chunk.length||1,mobile);
       room.style.setProperty('--filtered-height',height+'px');
-      chunk.forEach((a,i)=>root.appendChild(createCard(a,slots[i],i)));
+      chunk.forEach((a,i)=>{
+        const card=createCard(a,slots[i],i);
+        const reason=relatedMap.get(a.id);
+        const badge=document.createElement('span');badge.className='ew-match-label';
+        badge.textContent=reason?'RELATED / 関連':'MATCH / 該当';
+        card.classList.add(reason?'ew-related-cover':'ew-match-cover');
+        if(reason){const sub=card.querySelector('.album-label small');sub.textContent='関連：'+reason.map(t=>'#'+t).join(' ');card.setAttribute('aria-label',a.title+' 関連作品 '+reason.join('、'));}
+        card.append(badge);root.appendChild(card);
+      });
       if(!chunk.length){const msg=document.createElement('p');msg.className='ew-empty-stage';msg.textContent='該当する作品はありません。';root.append(msg);}
     });
     if(endLinks)activeRooms[count-1].append(endLinks);
@@ -113,7 +122,7 @@
   function renderAll(){
     const filtered=window.EXHIBITION_WORLDVIEW;
     document.body.classList.toggle('exhibition-filtered',!!filtered?.active);
-    if(filtered?.active)renderFiltered(shuffle(filtered.albums));
+    if(filtered?.active){const related=filtered.related||[];renderFiltered([...shuffle(filtered.albums),...shuffle(related.map(r=>r.album))],related);}
     else {
       if(endLinks)rooms[3].append(endLinks);
       document.querySelectorAll('.ew-extra-room').forEach(e=>e.remove());
