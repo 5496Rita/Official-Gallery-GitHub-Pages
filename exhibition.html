@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="exhibition-room.css?v=2900">
-  <link rel="stylesheet" href="exhibition-worldview.css?v=93">
+  <link rel="stylesheet" href="exhibition-worldview.css?v=94">
 </head>
 <body>
   <header class="ex-header ex-header-minimal">
@@ -28,10 +28,10 @@
           <div class="ew-filters"><div id="ew-modes" role="group" aria-label="作品の種類"><button type="button" data-mode="all" aria-pressed="true">すべて</button><button type="button" data-mode="album" aria-pressed="false">アルバム</button><button type="button" data-mode="track" aria-pressed="false">楽曲</button></div><label>アーティスト <select id="ew-artist"><option value="all">ALL</option><option value="越黒リタ">越黒リタ</option><option value="CROVEIL">CROVEIL</option></select></label></div>
           <div id="ew-featured" class="ew-tags" aria-label="主なテーマ"></div>
           <details id="ew-tag-details"><summary>すべてのテーマタグ</summary><div id="ew-tags" class="ew-tags"></div></details>
-          <p class="ew-hint">複数タグはAND検索。該当作品が少ないときは、共通テーマを持つ関連作品も展示できます。</p>
+          <p class="ew-hint">複数タグはAND検索。該当ジャケットが1枚のときは、そのアルバムの収録曲も浮遊展示します。</p>
         </div>
       </details>
-      <div id="ew-active" hidden><p id="ew-status" role="status" aria-live="polite"></p><div id="ew-selected" class="ew-tags"></div><label class="ew-related-option"><input id="ew-related" type="checkbox" checked> 関連作品も浮かべる</label><button id="ew-reset" type="button">絞り込み解除</button><details id="ew-songs" hidden><summary>該当楽曲を見る</summary><div id="ew-song-list"></div></details></div>
+      <div id="ew-active" hidden><p id="ew-status" role="status" aria-live="polite"></p><div id="ew-selected" class="ew-tags"></div><button id="ew-reset" type="button">絞り込み解除</button><details id="ew-songs" hidden><summary>該当楽曲を見る</summary><div id="ew-song-list"></div></details></div>
       <noscript>世界観検索にはJavaScriptが必要です。</noscript>
     </section>
     <section class="ex-hero ex-hero-artonly" aria-label="Random album exhibition">
@@ -62,7 +62,7 @@
   <script src="albums.js?v=2900"></script><script src="albums-extra.js?v=4900"></script>
   <script src="album-worldview.js?v=92"></script>
   <script src="track-worldview.js?v=92"></script>
-  <script src="exhibition-worldview.js?v=93"></script>
-  <script src="exhibition-room.js?v=93"></script>
+  <script src="exhibition-worldview.js?v=94"></script>
+  <script src="exhibition-room.js?v=94"></script>
 </body>
 </html>

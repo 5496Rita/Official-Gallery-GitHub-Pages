@@ -91,10 +91,27 @@
     });
     return {slots,height};
   }
-  function renderFiltered(pool,related=[]){
-    const relatedMap=new Map(related.map(r=>[r.album.id,r.reason]));
+  function renderSingle(root,album,tracks,matched,mobile){
+    // One cover and its own track titles; no unrelated album is introduced.
+    const stage=document.createElement('div');stage.className='ew-single-stage';
+    const cover=createCard(album,[0,0,mobile?60:26,0,3],0);
+    cover.classList.add('ew-single-cover');
+    const list=document.createElement('div');list.className='ew-single-tracks';
+    const hits=new Set(matched.filter(t=>t.a.id===album.id).map(t=>t.i));
+    tracks.forEach((t,i)=>{
+      const card=document.createElement('a');card.className='ew-track-float'+(hits.has(t.i)?' ew-track-hit':'');
+      card.href=`detail.html?id=${encodeURIComponent(album.id)}&from=exhibition&track=${t.i}#work-tracks`;
+      card.style.setProperty('--track-delay',(-i*.8)+'s');
+      card.style.setProperty('--track-row',String(Math.floor(i/2)+1));
+      const number=document.createElement('small');number.textContent='TRACK '+String(t.i+1).padStart(2,'0');
+      const title=document.createElement('strong');title.textContent=t.title;
+      const note=document.createElement('span');note.textContent=hits.has(t.i)?'検索に該当':'収録曲';
+      card.append(number,title,note);list.append(card);
+    });
+    stage.append(cover,list);root.append(stage);
+  }
+  function renderFiltered(pool,filtered){
     const mobile=matchMedia('(max-width:900px)').matches;
-    // 48 albums fit in four rooms even on mobile; future catalogs get extra rooms.
     const capacity=mobile?12:16;
     document.querySelectorAll('.ew-extra-room').forEach(e=>e.remove());
     const count=Math.max(1,Math.ceil(pool.length/capacity));
@@ -102,19 +119,18 @@
     while(activeRooms.length<count){const room=document.createElement('section');room.className='gallery-chamber chamber-crossfade gallery-chamber-artonly ew-extra-room';const scatter=document.createElement('div');scatter.className='scatter scatter-room';room.append(scatter);document.querySelector('main').append(room);activeRooms.push(room);}
     activeRooms.forEach((room,k)=>{
       const root=room.querySelector('.scatter');root.replaceChildren();room.hidden=k>=count;
+      room.classList.remove('ew-single-room');
       if(room.hidden)return;
       const chunk=pool.slice(k*capacity,(k+1)*capacity);
+      if(pool.length===1&&filtered.singleTracks?.length){
+        room.classList.add('ew-single-room');
+        room.style.setProperty('--filtered-height','auto');
+        renderSingle(root,chunk[0],filtered.singleTracks,filtered.tracks,mobile);
+        return;
+      }
       const {slots,height}=filteredSlots(chunk.length||1,mobile);
       room.style.setProperty('--filtered-height',height+'px');
-      chunk.forEach((a,i)=>{
-        const card=createCard(a,slots[i],i);
-        const reason=relatedMap.get(a.id);
-        const badge=document.createElement('span');badge.className='ew-match-label';
-        badge.textContent=reason?'RELATED / 関連':'MATCH / 該当';
-        card.classList.add(reason?'ew-related-cover':'ew-match-cover');
-        if(reason){const sub=card.querySelector('.album-label small');sub.textContent='関連：'+reason.map(t=>'#'+t).join(' ');card.setAttribute('aria-label',a.title+' 関連作品 '+reason.join('、'));}
-        card.append(badge);root.appendChild(card);
-      });
+      chunk.forEach((a,i)=>root.appendChild(createCard(a,slots[i],i)));
       if(!chunk.length){const msg=document.createElement('p');msg.className='ew-empty-stage';msg.textContent='該当する作品はありません。';root.append(msg);}
     });
     if(endLinks)activeRooms[count-1].append(endLinks);
@@ -122,11 +138,11 @@
   function renderAll(){
     const filtered=window.EXHIBITION_WORLDVIEW;
     document.body.classList.toggle('exhibition-filtered',!!filtered?.active);
-    if(filtered?.active){const related=filtered.related||[];renderFiltered([...shuffle(filtered.albums),...shuffle(related.map(r=>r.album))],related);}
+    if(filtered?.active){renderFiltered(shuffle(filtered.albums),filtered);}
     else {
       if(endLinks)rooms[3].append(endLinks);
       document.querySelectorAll('.ew-extra-room').forEach(e=>e.remove());
-      rooms.forEach(r=>{r.hidden=false;r.style.removeProperty('--filtered-height');});
+      rooms.forEach(r=>{r.hidden=false;r.classList.remove('ew-single-room');r.style.removeProperty('--filtered-height');});
       renderInto('hero-scatter',albums,heroSlots);
       renderInto('scatter-rita',rita,roomSlotsA);
       renderInto('scatter-croveil',croveil,roomSlotsB);
