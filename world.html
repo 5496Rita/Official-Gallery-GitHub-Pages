@@ -14,6 +14,7 @@
 :root{--bg:#07040a;--ink:#f4edf4;--muted:#ad9eaf;--line:rgba(224,190,216,.18);--accent:#b15d8b}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Serif JP',serif;overflow-x:hidden}.top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid var(--line);position:fixed;inset:0 0 auto 0;background:rgba(7,4,10,.74);backdrop-filter:blur(14px);z-index:50}.top a{color:#c8b8c8;text-decoration:none;font:500 10px/1 'Cormorant Garamond',serif;letter-spacing:.2em}.hero{min-height:72vh;padding:130px 6vw 80px;display:grid;align-items:end;position:relative;overflow:hidden;background:radial-gradient(circle at 18% 18%,rgba(161,59,114,.18),transparent 30%),radial-gradient(circle at 84% 28%,rgba(84,74,170,.17),transparent 32%),#07040a}.hero:after{content:'';position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,transparent,#07040a)}.hero-inner{position:relative;z-index:2;width:min(1180px,92vw);margin:auto}.ey{font:500 9px/1 'Cormorant Garamond',serif;letter-spacing:.34em;color:#a98d9f}.hero h1{margin:16px 0 22px;font:500 clamp(82px,15vw,190px)/.72 'Cormorant Garamond',serif;letter-spacing:.035em}.hero p{max-width:720px;margin:0;color:#b8a9ba;font-size:13px;line-height:2}.world-grid{width:min(1180px,92vw);margin:0 auto;padding:20px 0 120px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.world-card{position:relative;min-height:420px;border:1px solid var(--line);padding:28px;color:inherit;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.018),rgba(255,255,255,.008));transition:.35s ease}.world-card:before{content:'';position:absolute;inset:-20%;opacity:.55;transition:.45s ease;background:radial-gradient(circle at 50% 18%,rgba(148,72,119,.22),transparent 36%),radial-gradient(circle at 80% 85%,rgba(83,71,157,.18),transparent 34%)}.world-card:nth-child(2):before{background:radial-gradient(circle at 20% 20%,rgba(87,78,171,.22),transparent 34%),radial-gradient(circle at 70% 80%,rgba(152,65,116,.18),transparent 36%)}.world-card:nth-child(3):before{background:radial-gradient(circle at 50% 12%,rgba(143,55,92,.22),transparent 32%),radial-gradient(circle at 38% 88%,rgba(65,59,128,.20),transparent 38%)}.world-card:hover{transform:translateY(-6px);border-color:rgba(230,188,216,.5);background:rgba(255,255,255,.025)}.world-card:hover:before{transform:scale(1.07);opacity:.8}.world-card>*{position:relative;z-index:2}.world-card small{margin-bottom:auto;font:500 8px/1 'Cormorant Garamond',serif;letter-spacing:.26em;color:#8f7a8b}.world-card strong{font:500 clamp(32px,4vw,52px)/1 'Cormorant Garamond',serif;letter-spacing:.06em}.world-card span{margin-top:13px;color:#a996a8;font-size:11px}.world-card em{margin-top:28px;font-style:normal;font:500 8px/1 'Cormorant Garamond',serif;letter-spacing:.24em;color:#d7c3d2}.archive-link{width:min(1180px,92vw);margin:-70px auto 100px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.archive-link a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 2px;color:#d9cad6;text-decoration:none}.archive-link small{font:500 8px/1 'Cormorant Garamond',serif;letter-spacing:.24em;color:#8f7a8b}.archive-link strong{font:500 clamp(23px,3vw,38px)/1 'Cormorant Garamond',serif;letter-spacing:.06em}.archive-link span{font-size:11px;color:#a795a6}.foot{border-top:1px solid var(--line);padding:34px 6vw 48px;color:#786d7a;font:500 8px/1.7 'Cormorant Garamond',serif;letter-spacing:.18em;text-align:center}@media(max-width:850px){.world-grid{grid-template-columns:1fr}.world-card{min-height:250px}.archive-link{margin-top:-70px}}@media(max-width:560px){.hero{min-height:58vh;padding:105px 4vw 55px}.hero h1{font-size:72px}.hero p{font-size:12px}.world-grid{width:92vw;padding-bottom:95px}.world-card{min-height:220px;padding:22px}.archive-link{width:92vw;margin-top:-58px}.archive-link a{align-items:flex-end}.archive-link span{display:none}}
 </style>
+<link rel="stylesheet" href="persona-live.css?v=95">
 </head>
 <body>
 <header class="top"><a href="about.html">← ABOUT</a><a href="index.html">HOME →</a></header>
@@ -23,6 +24,7 @@
     <p class="ey">WORLD / CONTENTS</p>
     <h1>WORLD</h1>
     <p>音楽の外側に広がる、人物、絵、物語。越黒リタとCROVEILを形づくる断片を、それぞれの入口から辿る。</p>
+    <a class="pl-entry" href="#persona-live">PERSONA — LIVE <span>演奏展示 ↓</span></a>
   </div>
 </section>
 <section class="world-grid" aria-label="WORLD contents">
@@ -31,7 +33,51 @@
   <a class="world-card" href="comics.html"><small>03 / STORY FRAGMENTS</small><strong>COMICS</strong><span>物語と日常</span><em>ENTER →</em></a>
 </section>
 <div class="archive-link"><a href="archive.html"><div><small>MUSIC / ARCHIVE</small><strong>音楽作品はARCHIVEへ。</strong></div><span>VIEW DISCOGRAPHY →</span></a></div>
+<section class="persona-live" id="persona-live" aria-labelledby="pl-title">
+  <div class="pl-heading"><div><p class="ey">WORLD / THE LIVING INSTRUMENTS</p><h2 id="pl-title">PERSONA <i>— LIVE</i></h2><p>楽器から生まれた五つの魂。静止した肖像の向こうで、音色を奏でる。</p></div><div class="pl-actions"><a href="characters.html">CHARACTER FILE ↗</a><a href="detail.html?id=persona">ALBUM / PERSONA ↗</a></div></div>
+  <p class="pl-guide">PC：カーソルを合わせると再生・クリックで固定 ／ スマートフォン：横にスワイプ・タップで再生（無音）</p>
+  <div class="pl-toolbar"><div class="pl-nav"><button type="button" data-dir="-1" aria-label="前のキャラクター">←</button><button type="button" data-dir="1" aria-label="次のキャラクター">→</button></div><button type="button" class="pl-stop">すべて停止</button></div>
+  <div class="pl-grid" tabindex="0" aria-label="五人の演奏動画"><article class="pl-card" style="--character:#78b7ed">
+      <button class="pl-screen" type="button" aria-label="フレクシアの演奏動画を再生" aria-pressed="false">
+        <img class="pl-poster" src="assets/persona-live/flexia.webp" alt="" width="496" height="864" loading="lazy">
+        <video muted playsinline loop preload="none" poster="assets/persona-live/flexia.webp" data-src="assets/persona-live/flexia.mp4" aria-hidden="true"></video>
+        <span class="pl-screen-shade"></span><span class="pl-instrument">GUITAR</span><span class="pl-play"><span class="pl-play-icon" aria-hidden="true">▶</span><span class="pl-play-label">PLAY</span></span>
+      </button>
+      <div class="pl-info"><span class="pl-role">GUITAR</span><h3>フレクシア</h3><a class="pl-song" href="detail.html?id=persona#work-tracks"><span>CHARACTER SONG / 02</span>Twilight Resonance <b aria-hidden="true">↗</b></a></div>
+    </article><article class="pl-card" style="--character:#e65d73">
+      <button class="pl-screen" type="button" aria-label="ルベリアの演奏動画を再生" aria-pressed="false">
+        <img class="pl-poster" src="assets/persona-live/rubelia.webp" alt="" width="496" height="864" loading="lazy">
+        <video muted playsinline loop preload="none" poster="assets/persona-live/rubelia.webp" data-src="assets/persona-live/rubelia.mp4" aria-hidden="true"></video>
+        <span class="pl-screen-shade"></span><span class="pl-instrument">GUITAR</span><span class="pl-play"><span class="pl-play-icon" aria-hidden="true">▶</span><span class="pl-play-label">PLAY</span></span>
+      </button>
+      <div class="pl-info"><span class="pl-role">GUITAR</span><h3>ルベリア</h3><a class="pl-song" href="detail.html?id=persona#work-tracks"><span>CHARACTER SONG / 03</span>Scarlet Ignition… <b aria-hidden="true">↗</b></a></div>
+    </article><article class="pl-card" style="--character:#a493df">
+      <button class="pl-screen" type="button" aria-label="ノクティリスの演奏動画を再生" aria-pressed="false">
+        <img class="pl-poster" src="assets/persona-live/noctilis.webp" alt="" width="496" height="864" loading="lazy">
+        <video muted playsinline loop preload="none" poster="assets/persona-live/noctilis.webp" data-src="assets/persona-live/noctilis.mp4" aria-hidden="true"></video>
+        <span class="pl-screen-shade"></span><span class="pl-instrument">BASS</span><span class="pl-play"><span class="pl-play-icon" aria-hidden="true">▶</span><span class="pl-play-label">PLAY</span></span>
+      </button>
+      <div class="pl-info"><span class="pl-role">BASS</span><h3>ノクティリス</h3><a class="pl-song" href="detail.html?id=persona#work-tracks"><span>CHARACTER SONG / 04</span>Silent Shadow <b aria-hidden="true">↗</b></a></div>
+    </article><article class="pl-card" style="--character:#c394ef">
+      <button class="pl-screen" type="button" aria-label="ラヴィニアの演奏動画を再生" aria-pressed="false">
+        <img class="pl-poster" src="assets/persona-live/lavinia.webp" alt="" width="496" height="864" loading="lazy">
+        <video muted playsinline loop preload="none" poster="assets/persona-live/lavinia.webp" data-src="assets/persona-live/lavinia.mp4" aria-hidden="true"></video>
+        <span class="pl-screen-shade"></span><span class="pl-instrument">DRUMS</span><span class="pl-play"><span class="pl-play-icon" aria-hidden="true">▶</span><span class="pl-play-label">PLAY</span></span>
+      </button>
+      <div class="pl-info"><span class="pl-role">DRUMS</span><h3>ラヴィニア</h3><a class="pl-song" href="detail.html?id=persona#work-tracks"><span>CHARACTER SONG / 05</span>Butterfly Tempest <b aria-hidden="true">↗</b></a></div>
+    </article><article class="pl-card" style="--character:#d68f8f">
+      <button class="pl-screen" type="button" aria-label="ヴェスペラの演奏動画を再生" aria-pressed="false">
+        <img class="pl-poster" src="assets/persona-live/vespera.webp" alt="" width="496" height="864" loading="lazy">
+        <video muted playsinline loop preload="none" poster="assets/persona-live/vespera.webp" data-src="assets/persona-live/vespera.mp4" aria-hidden="true"></video>
+        <span class="pl-screen-shade"></span><span class="pl-instrument">GUITAR</span><span class="pl-play"><span class="pl-play-icon" aria-hidden="true">▶</span><span class="pl-play-label">PLAY</span></span>
+      </button>
+      <div class="pl-info"><span class="pl-role">GUITAR</span><h3>ヴェスペラ</h3><a class="pl-song" href="characters.html"><span>CHARACTER FILE</span>人物紹介へ <b aria-hidden="true">↗</b></a></div>
+    </article></div>
+  <p class="pl-note">演奏映像は無音のループ演出です。楽曲は各作品の詳細ページからお楽しみください。</p>
+  <noscript><p class="pl-note">動画の再生にはJavaScriptが必要です。</p></noscript>
+</section>
 </main>
 <footer class="foot">KOSHIKURO RITA × CROVEIL / OFFICIAL GALLERY</footer>
+<script src="persona-live.js?v=95" defer></script>
 </body>
 </html>
