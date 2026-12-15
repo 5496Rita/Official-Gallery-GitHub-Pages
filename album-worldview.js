@@ -1,4 +1,4 @@
-/* v91: revised album worldview tags */
+/* v96: new album and track worldview tags */
 window.ALBUM_WORLDVIEW_TAGS = {
   "velvet-dominion": [
     "夜の女王",
@@ -332,5 +332,21 @@ window.ALBUM_WORLDVIEW_TAGS = {
     "悪魔",
     "禁忌の愛",
     "異端の婚礼"
+  ],
+  "samsara-vi": [
+    "六道輪廻",
+    "仏教",
+    "死生観",
+    "煩悩",
+    "輪廻転生",
+    "無常"
+  ],
+  "jewels-of-madness": [
+    "宝石",
+    "狂気",
+    "欲望",
+    "執着",
+    "美学",
+    "破滅"
   ]
 };
