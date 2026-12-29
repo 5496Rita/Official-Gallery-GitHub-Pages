@@ -671,11 +671,19 @@ html[data-hero-month="12"] .seasonal-decor{background-image:url('assets/seasonal
   #featured-short-next{width:50px!important;min-width:50px!important;height:44px!important;min-height:44px!important;font-size:8px!important;}
 }
 </style>
+<style>
+.home-daily-entry{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:#e2c4d9;white-space:nowrap;padding:4px 8px}
+.home-daily-entry span{font:600 10px/1 'Cormorant Garamond',serif;letter-spacing:.16em}
+.home-daily-entry small{font:400 10px/1.3 'Noto Serif JP',serif;letter-spacing:.04em}
+.home-daily-entry:hover{color:#fff}.home-daily-entry:focus-visible{outline:1px solid #e0b9d5;outline-offset:3px}
+@media(max-width:640px){.home-daily-entry{padding:5px 3px;gap:3px}.home-daily-entry span{font-size:8px;letter-spacing:.06em}.home-daily-entry small{font-size:9px}}
+@media(max-width:360px){.home-daily-entry span{display:none}}
+</style>
 </head>
 <body>
   <header class="home-header">
     <a class="home-brand" href="index.html"><span>越黒リタ</span><small>KOSHIKURO RITA</small></a>
-    <div class="home-status">OFFICIAL GALLERY</div>
+    <a class="home-daily-entry" href="exhibition.html#daily-track" aria-label="今日の一曲を見に行く"><span>TRACK OF THE DAY</span><small>今日の一曲 →</small></a>
     <div class="home-socials"><a href="https://youtube.com/user/Rita021K" target="_blank" rel="noopener">YT</a><a href="https://x.com/rita_5496sk" target="_blank" rel="noopener">X</a><a href="https://www.tiktok.com/@rita_koshikuro" target="_blank" rel="noopener">TT</a></div>
   </header>
   <main class="hero-stage">

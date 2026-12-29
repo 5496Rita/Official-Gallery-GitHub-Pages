@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="exhibition-room.css?v=2900">
   <link rel="stylesheet" href="exhibition-worldview.css?v=94">
+  <link rel="stylesheet" href="exhibition-discover.css?v=104">
 </head>
 <body>
   <header class="ex-header ex-header-minimal">
@@ -33,6 +34,23 @@
       </details>
       <div id="ew-active" hidden><p id="ew-status" role="status" aria-live="polite"></p><div id="ew-selected" class="ew-tags"></div><button id="ew-reset" type="button">絞り込み解除</button><details id="ew-songs" hidden><summary>該当楽曲を見る</summary><div id="ew-song-list"></div></details></div>
       <noscript>世界観検索にはJavaScriptが必要です。</noscript>
+    </section>
+    <section class="discover-room" id="discover-room" aria-label="楽曲との出会い">
+      <div class="discover-wrap">
+        <section id="daily-track" aria-labelledby="daily-track-title">
+          <header class="discover-heading"><div><p class="discover-kicker">TRACK OF THE DAY</p><h2 id="daily-track-title">今日の一曲</h2></div><time id="discover-date" class="discover-date"></time></header>
+          <div id="discover-daily-body" class="discover-daily-body"></div>
+        </section>
+        <section id="discover-worlds" aria-labelledby="discover-worlds-title">
+          <header class="discover-heading"><div><p class="discover-kicker">DISCOVER YOUR WORLD</p><h2 id="discover-worlds-title">今宵、どんな世界へ？</h2></div></header>
+          <div id="discover-themes" class="discover-themes" role="group" aria-label="世界観を選ぶ"></div>
+        </section>
+        <section id="discover-results" class="discover-results" hidden aria-labelledby="discover-results-title">
+          <header class="discover-result-header"><h3 id="discover-results-title" aria-live="polite"></h3><div class="discover-result-actions"><span id="discover-page" class="discover-page" aria-live="polite"></span><button id="discover-next" class="discover-next" type="button">別の曲を探す →</button></div></header>
+          <div class="discover-recs" id="discover-recs"></div>
+        </section>
+        <noscript>日替わり楽曲と世界観別おすすめにはJavaScriptが必要です。</noscript>
+      </div>
     </section>
     <section class="ex-hero ex-hero-artonly" aria-label="Random album exhibition">
       <div class="ex-curtain ex-curtain-left"></div>
@@ -59,10 +77,11 @@
     </section>
 
   </main>
-  <script src="albums.js?v=2900"></script><script src="albums-extra.js?v=4900"></script>
+  <script src="albums.js?v=2900"></script><script src="albums-extra.js?v=9600"></script>
   <script src="album-worldview.js?v=92"></script>
   <script src="track-worldview.js?v=92"></script>
   <script src="exhibition-worldview.js?v=94"></script>
   <script src="exhibition-room.js?v=94"></script>
+  <script src="exhibition-discover.js?v=104"></script>
 </body>
 </html>
