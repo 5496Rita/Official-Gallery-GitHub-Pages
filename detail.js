@@ -332,6 +332,7 @@
     updateTrackControls(index, true);
     viewerScroll.innerHTML = renderLyricsBody(track, highlightQuery);
     viewerScroll.scrollTop = 0;
+    addTrackStream(viewer,index);
     if (highlightQuery) requestAnimationFrame(() => focusLyricHit(viewerScroll));
 
     if (!prefersReducedMotion) {
@@ -375,15 +376,29 @@
     selectTrack(nextIndex);
   });
 
-  const labels = { spotify: 'SPOTIFY', apple: 'APPLE MUSIC', amazon: 'AMAZON MUSIC', youtube: 'YOUTUBE' };
-  const allowedServices = ['spotify', 'apple', 'amazon', 'youtube'];
-  const links = allowedServices.map(key => [key, album.links?.[key]]).filter(([, url]) => Boolean(url));
-  $('#work-links').innerHTML = links.length
-    ? links.map(([key, url]) => `
-      <a class="listen-service listen-service--${key}" href="${escapeHtml(url)}" target="_blank" rel="noopener">
-        <span>${labels[key]}</span><b aria-hidden="true">↗</b>
-      </a>`).join('')
-    : '<p class="listen-now__empty">配信リンクは準備中です。</p>';
+  const stream = window.GalleryStreaming;
+  const albumStream = $('#work-links');
+  if (stream) stream.appendLinks(albumStream, album);
+  const addTrackStream = (target, index) => {
+    if (!target || !tracks[index] || !stream) return;
+    let box = target.querySelector(':scope > .track-stream-box');
+    if (!box) {
+      box=document.createElement('div');box.className='track-stream-box';
+      const label=document.createElement('p');label.className='stream-label';label.textContent='この曲を配信で聴く';
+      const actions=document.createElement('div');actions.className='stream-actions';
+      box.append(label,actions);target.append(box);
+    }
+    stream.appendLinks(box.querySelector('.stream-actions'),album,index,tracks[index].title);
+  };
+  viewer?.classList.add('stream-enhanced');
+  addTrackStream(viewer,initialTrackIndex);
+  document.querySelectorAll('.mobile-lyric-toggle').forEach((details,index)=>{
+    addTrackStream(details.querySelector('.mobile-lyric-toggle__body'),index);
+  });
+  if (Number.isInteger(requestedTrackIndex) && requestedTrackIndex>=0 && requestedTrackIndex<tracks.length && window.matchMedia('(max-width:760px)').matches) {
+    const selected=document.querySelectorAll('.mobile-lyric-toggle')[requestedTrackIndex];
+    if(selected)selected.open=true;
+  }
 
   const fullAlbumSource = album.youtubeId || album.fullAlbumYoutube || album.youtubeFullAlbum || window.ALBUM_FULL_ALBUMS?.[album.id] || '';
   const embedUrl = toYoutubeEmbedUrl(fullAlbumSource);

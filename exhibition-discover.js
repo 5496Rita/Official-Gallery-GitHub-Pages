@@ -66,7 +66,8 @@
     const quote=el('blockquote','discover-quote');quote.hidden=true;
     const tags=el('p','discover-tags',tagLine(t.tags.length?t.tags:t.albumTags));
     const link=el('a','discover-link','楽曲ページへ →');link.href=trackUrl(t);
-    info.append(meta,title,tags,quote,link);body.append(cover,info);
+    const actions=el('div','stream-actions');window.GalleryStreaming?.appendLinks(actions,t.album,t.index,t.title,['spotify','apple']);
+    info.append(meta,title,tags,quote,actions,link);body.append(cover,info);
     const showQuote=s=>{if(s){quote.textContent='「'+s+'」';quote.hidden=false;}};
     showQuote(snippet(t.lyrics));
     // Reuse the official lyric data already used by the detail page.
@@ -111,9 +112,13 @@
     $('discover-page').textContent=pageCount?(page+1)+' / '+pageCount:'';
     list.replaceChildren();
     for(const t of visible){
-      const a=el('a','discover-rec');a.href=trackUrl(t);a.append(artwork(t,''));
-      const copy=el('div','discover-rec-copy');copy.append(el('p','discover-meta',artist(t.album)+' / '+t.album.title),el('h4','',t.title),el('p','discover-tags',tagLine(t.matching)),el('span','discover-rec-action','楽曲ページへ →'));
-      a.append(copy);list.append(a);
+      const card=el('article','discover-rec');const art=el('a','discover-rec-title');art.href=trackUrl(t);art.append(artwork(t,''));
+      const copy=el('div','discover-rec-copy');const link=el('a','discover-rec-title',t.title);link.href=trackUrl(t);
+      const title=el('h4','');title.append(link);
+      const detail=el('a','discover-rec-action','歌詞・楽曲詳細 →');detail.href=trackUrl(t);
+      copy.append(el('p','discover-meta',artist(t.album)+' / '+t.album.title),title,el('p','discover-tags',tagLine(t.matching)),detail);
+      const actions=el('div','stream-actions');window.GalleryStreaming?.appendLinks(actions,t.album,t.index,t.title,['spotify','apple']);
+      card.append(art,copy,actions);list.append(card);
     }
     if(!items.length)list.append(el('p','discover-empty','この世界観の公開曲はまだありません。'));
   }
