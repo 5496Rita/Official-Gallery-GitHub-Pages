@@ -27,6 +27,8 @@
   const source = Array.isArray(window.GALLERY_ALBUMS) ? window.GALLERY_ALBUMS : [];
   const albumTags = window.ALBUM_WORLDVIEW_TAGS || {}, trackTags = window.TRACK_WORLDVIEW_TAGS || {};
   let day = '', pool = [], currentTheme = null, page = 0;
+  let oracleSelection = null;
+  const oracleStorageKey = 'koshikuro.oracle.v1';
   const trackUrl = t => 'detail.html?id='+encodeURIComponent(t.album.id)+'&from=exhibition&track='+t.index+'#work-tracks';
   function buildPool() {
     day = dateKey();
@@ -50,34 +52,99 @@
     if(!line)return '';
     return Array.from(line).slice(0,48).join('')+(Array.from(line).length>48?'…':'');
   }
-  async function renderDaily() {
-    const body=$('discover-daily-body'); body.replaceChildren();
+  const oracleMessages = {
+    beauty:'美しいものは、いつも光の中にあるとは限らない。',
+    dream:'夢と現の境目で、まだ知らない景色があなたを待っている。',
+    freedom:'誰にも委ねられない選択が、あなた自身の輪郭を描く。',
+    love:'失われた光にも、心に残る温度がある。',
+    sacred:'祈りと矛盾の狭間に、あなただけの答えが眠っている。',
+    other:'見慣れた世界の向こう側へ、そっと足を踏み出す時。',
+    neutral:'静かな夜に、まだ知らない旋律が扉を開く。'
+  };
+  const oracleSymbols = ['I', 'II', 'III'];
+  function oracleChoices() {
+    // A stable daily deck, with distinct albums when the catalogue permits it.
+    const ranked=[...pool].sort((a,b)=>hash(day+'|oracle|'+a.key)-hash(day+'|oracle|'+b.key)||a.key.localeCompare(b.key));
+    return diverse(ranked).slice(0,3);
+  }
+  function getOracleSelection() {
+    if(oracleSelection?.day===day)return oracleSelection;
+    try {
+      const value=JSON.parse(localStorage.getItem(oracleStorageKey)||'null');
+      if(value?.day===day && typeof value.key==='string' && Number.isInteger(value.card) && value.card>=0 && value.card<3)return value;
+    } catch (_) {}
+    return null;
+  }
+  function saveOracleSelection(t,card) {
+    oracleSelection={day,key:t.key,card};
+    try {localStorage.setItem(oracleStorageKey,JSON.stringify(oracleSelection));} catch (_) {}
+  }
+  function oracleMessage(t) {
+    const trackSet=new Set(t.tags), albumSet=new Set(t.albumTags);
+    const ranked=themes.map(theme=>({theme,score:theme.tags.reduce((n,tag)=>n+(trackSet.has(tag)?3:0)+(albumSet.has(tag)?1:0),0)})).sort((a,b)=>b.score-a.score);
+    return oracleMessages[ranked[0]?.score>0?ranked[0].theme.id:'neutral'];
+  }
+  function renderDaily() {
+    const body=$('discover-daily-body');body.replaceChildren();
     $('discover-date').textContent=day.replaceAll('-','.');
+    $('discover-date').dateTime=day;
     if(!pool.length){body.append(el('p','discover-empty','公開済みの作品はまだありません。'));return;}
-    // A stable ordering plus a date index provides a different track every day
-    // for an unchanged catalogue. It is identical across all visitors in JST.
-    const ordered=[...pool].sort((a,b)=>hash(a.key)-hash(b.key)||a.key.localeCompare(b.key));
-    const dayIndex=Math.floor(Date.parse(day+'T00:00:00Z')/86400000);
-    const t=ordered[dayIndex%ordered.length];
-    const cover=el('a','discover-daily-art');cover.href=trackUrl(t);cover.append(artwork(t,''));
-    const info=el('div','discover-daily-info');
+    const saved=getOracleSelection();
+    const selected=saved&&pool.find(t=>t.key===saved.key);
+    if(selected){renderOracleResult(selected,saved.card);return;}
+    const intro=el('p','oracle-intro','今宵、あなたの魂が求める旋律は――');
+    const hint=el('p','oracle-hint','直感で一枚のカードを選んでください。');
+    const deck=el('div','oracle-deck');
+    deck.setAttribute('role','group');deck.setAttribute('aria-label','今日のカードを選ぶ');
+    const choices=oracleChoices();
+    choices.forEach((t,i)=>{
+      const card=el('button','oracle-card');card.type='button';
+      card.setAttribute('aria-label',oracleSymbols[i]+'のカードを引く');
+      const frame=el('span','oracle-card-frame');
+      const crest=el('span','oracle-crest');
+      // A rose built from stylized petals, with no external image dependency.
+      for(let j=0;j<8;j++){const petal=el('span','oracle-petal');petal.style.setProperty('--petal',j);crest.append(petal);}
+      crest.append(el('span','oracle-rose-heart'));
+      const stem=el('span','oracle-stem');
+      const sigil=el('span','oracle-sigil','✦');
+      frame.append(el('span','oracle-card-star','✦'),sigil,crest,stem);
+      card.append(frame,el('span','oracle-card-number',oracleSymbols[i]));
+      card.addEventListener('click',()=>{
+        if(day!==dateKey()){refresh();return;}
+        if(getOracleSelection()&&pool.some(x=>x.key===getOracleSelection().key)){renderDaily();return;}
+        saveOracleSelection(t,i);renderOracleResult(t,i,true);
+      });
+      deck.append(card);
+    });
+    body.append(intro,hint,deck,el('p','oracle-reset-note','カードは一日一度。日付が変わると、新たな旋律が待っています。'));
+  }
+  async function renderOracleResult(t,card,focusResult=false) {
+    const body=$('discover-daily-body');body.replaceChildren();
+    const resultDay=day;
+    const result=el('div','oracle-result');
+    const cover=el('a','oracle-result-cover');cover.href=trackUrl(t);cover.append(artwork(t,''));
+    const info=el('div','oracle-result-info');
+    const marker=el('p','oracle-result-marker','✦  '+oracleSymbols[card]+' — YOUR ORACLE');
     const meta=el('p','discover-meta',artist(t.album)+' / '+t.album.title);
-    const title=el('h3','discover-track-title',t.title);
-    const quote=el('blockquote','discover-quote');quote.hidden=true;
+    const title=el('h3','oracle-result-title',t.title);title.tabIndex=-1;
+    const message=el('p','oracle-message',oracleMessage(t));
+    const quote=el('blockquote','discover-quote oracle-quote');quote.hidden=true;
     const tags=el('p','discover-tags',tagLine(t.tags.length?t.tags:t.albumTags));
-    const link=el('a','discover-link','楽曲ページへ →');link.href=trackUrl(t);
+    const link=el('a','discover-link','歌詞・楽曲詳細へ →');link.href=trackUrl(t);
     const actions=el('div','stream-actions');window.GalleryStreaming?.appendLinks(actions,t.album,t.index,t.title,['spotify','apple']);
-    info.append(meta,title,tags,quote,actions,link);body.append(cover,info);
-    const showQuote=s=>{if(s){quote.textContent='「'+s+'」';quote.hidden=false;}};
+    info.append(marker,meta,title,message,tags,quote,actions,link);
+    result.append(cover,info);
+    body.append(result,el('p','oracle-reset-note','次のカードは、明日。'));
+    if(focusResult)title.focus({preventScroll:true});
+    const showQuote=s=>{if(s&&day===resultDay&&quote.isConnected){quote.textContent='「'+s+'」';quote.hidden=false;}};
     showQuote(snippet(t.lyrics));
-    // Reuse the official lyric data already used by the detail page.
     try {
       const response=await fetch('lyrics/'+encodeURIComponent(t.album.id)+'.json?v=3400',{cache:'no-cache'});
       if(!response.ok)return;
       const data=await response.json();
       const track=data.tracks?.[t.index];
       if(track?.title===t.title)showQuote(snippet(track.lyrics));
-    } catch (_) { /* tags and catalog lyric remain available */ }
+    } catch (_) { /* The official lyric data may not be available; keep the message. */ }
   }
   function matches(theme) {
     const set=new Set(theme.tags);
@@ -129,6 +196,7 @@
   buildPool();renderDaily();renderThemes();
   $('discover-next').addEventListener('click',()=>{page++;renderRecommendations();});
   window.addEventListener('focus',refresh);
+  window.addEventListener('storage',event=>{if(event.key===oracleStorageKey){oracleSelection=null;renderDaily();}});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
   setInterval(refresh,60000);
 })();

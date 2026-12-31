@@ -13,7 +13,8 @@
   <link rel="stylesheet" href="exhibition-room.css?v=2900">
   <link rel="stylesheet" href="exhibition-worldview.css?v=94">
   <link rel="stylesheet" href="exhibition-discover.css?v=104">
-  <link rel="stylesheet" href="streaming-links.css?v=105">
+  <link rel="stylesheet" href="streaming-links.css?v=106">
+  <link rel="stylesheet" href="black-rose-oracle.css?v=107">
 </head>
 <body>
   <header class="ex-header ex-header-minimal">
@@ -38,9 +39,9 @@
     </section>
     <section class="discover-room" id="discover-room" aria-label="楽曲との出会い">
       <div class="discover-wrap">
-        <section id="daily-track" aria-labelledby="daily-track-title">
-          <header class="discover-heading"><div><p class="discover-kicker">TRACK OF THE DAY</p><h2 id="daily-track-title">今日の一曲</h2></div><time id="discover-date" class="discover-date"></time></header>
-          <div id="discover-daily-body" class="discover-daily-body"></div>
+        <section id="daily-track" class="oracle-room" aria-labelledby="daily-track-title">
+          <header class="discover-heading oracle-heading"><div><p class="discover-kicker">THE BLACK ROSE ORACLE</p><h2 id="daily-track-title">黒薔薇の導き</h2></div><time id="discover-date" class="discover-date"></time></header>
+          <div id="discover-daily-body" aria-live="polite"></div>
         </section>
         <section id="discover-worlds" aria-labelledby="discover-worlds-title">
           <header class="discover-heading"><div><p class="discover-kicker">DISCOVER YOUR WORLD</p><h2 id="discover-worlds-title">今宵、どんな世界へ？</h2></div></header>
@@ -84,8 +85,8 @@
   <script src="track-worldview.js?v=92"></script>
   <script src="exhibition-worldview.js?v=94"></script>
   <script src="exhibition-room.js?v=94"></script>
-  <script src="streaming-links-data.js?v=105"></script>
-  <script src="streaming-links.js?v=105"></script>
-  <script src="exhibition-discover.js?v=105"></script>
+  <script src="streaming-links-data.js?v=106"></script>
+  <script src="streaming-links.js?v=106"></script>
+  <script src="exhibition-discover.js?v=107"></script>
 </body>
 </html>

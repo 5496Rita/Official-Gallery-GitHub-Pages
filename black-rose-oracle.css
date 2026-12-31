@@ -1,0 +1,39 @@
+/* The Black Rose Oracle — scoped to the daily-track section. */
+#daily-track.oracle-room{position:relative;isolation:isolate;overflow:hidden;min-width:0;padding:clamp(20px,4vw,36px);border:1px solid #b696b34d;background:radial-gradient(ellipse at 50% 27%,#49304c77,transparent 61%),linear-gradient(150deg,#21142a,#130c1c 70%);box-shadow:inset 0 0 35px #08040c75}
+#daily-track .oracle-heading{position:relative;text-align:left;align-items:flex-start;margin-bottom:18px}
+#daily-track .oracle-heading h2{color:#eadce6}
+#daily-track .oracle-heading .discover-kicker{font-size:clamp(10px,1.7vw,12px);letter-spacing:.15em;color:#d0b38b}
+#daily-track .oracle-intro{text-align:center;font-size:clamp(13px,2.6vw,17px);line-height:1.8;color:#f1dfef;margin:20px 0 4px;letter-spacing:.05em}
+#daily-track .oracle-hint,#daily-track .oracle-reset-note{text-align:center;color:#c6b4ca;font-size:11px;line-height:1.8;margin:5px 0 0}
+#daily-track .oracle-reset-note{margin-top:19px;color:#a99ab0}
+#daily-track .oracle-deck{max-width:420px;margin:24px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2.4vw,16px);align-items:center}
+#daily-track .oracle-card{position:relative;cursor:pointer;display:block;width:100%;aspect-ratio:0.64;box-sizing:border-box;border:1px solid #b99b78;border-radius:5px;padding:5px;color:#ead5ad;background:radial-gradient(ellipse at 50% 46%,#5e3658 0,#2f1937 37%,#140e20 77%);box-shadow:0 7px 14px #0503089c,inset 0 0 18px #150b20;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+#daily-track .oracle-card::before{content:"";position:absolute;inset:3px;border:1px solid #c5a48547;border-radius:3px;pointer-events:none}
+#daily-track .oracle-card:hover{transform:translateY(-6px);border-color:#f0d2a4;box-shadow:0 11px 22px #050308bd,0 0 22px #b46cc858}
+#daily-track .oracle-card:focus-visible{outline:2px solid #eacbb0;outline-offset:4px;transform:translateY(-4px)}
+#daily-track .oracle-card:active{transform:scale(.97)}
+#daily-track .oracle-card-frame{position:absolute;inset:9px;display:block;overflow:hidden;border:1px solid #b793706b;border-radius:2px;background:repeating-linear-gradient(45deg,transparent 0,transparent 8px,#d8b7cd09 8px,#d8b7cd09 9px)}
+#daily-track .oracle-card-frame::after{content:"";position:absolute;top:15%;left:15%;width:70%;height:69%;border:1px solid #b995765f;transform:rotate(45deg) scale(.77);pointer-events:none}
+#daily-track .oracle-card-star{position:absolute;left:0;right:0;top:3%;font-size:clamp(7px,2vw,11px);color:#d5b891;line-height:1.2}
+#daily-track .oracle-sigil{position:absolute;inset:17% 0 auto;text-align:center;font-size:clamp(8px,2vw,13px);color:#dec099}
+#daily-track .oracle-crest{position:absolute;top:27%;left:13%;width:74%;aspect-ratio:1;display:block;border:1px solid #d9b59073;border-radius:50%;box-shadow:0 0 0 3px #21132988,0 0 0 4px #b89b7152,0 0 16px #9f58903d;background:radial-gradient(circle,#4a274e,#1c1329 72%);z-index:1}
+#daily-track .oracle-petal{position:absolute;top:16%;left:40%;width:20%;height:37%;border:1px solid #b799ae;border-radius:55% 55% 40% 40%;background:linear-gradient(145deg,#76487b,#2a1739 60%,#110b1c);transform-origin:50% 94%;transform:rotate(calc(var(--petal)*45deg));box-shadow:inset 0 0 4px #a479a048;opacity:.97}
+#daily-track .oracle-rose-heart{position:absolute;inset:40%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ad81a2,#291435 62%);border:1px solid #b89baf}
+#daily-track .oracle-stem{position:absolute;z-index:1;top:61%;left:49%;height:17%;width:2px;background:#b69a7b;transform:rotate(6deg)}
+#daily-track .oracle-stem::before,#daily-track .oracle-stem::after{content:"";position:absolute;width:clamp(7px,2vw,14px);height:clamp(5px,1.3vw,9px);border:1px solid #b69a7b;background:#372337;top:25%;right:1px;transform:rotate(25deg);border-radius:0 75% 0 75%}
+#daily-track .oracle-stem::after{top:47%;left:1px;right:auto;transform:rotate(-25deg);border-radius:75% 0 75% 0}
+#daily-track .oracle-card-number{position:absolute;left:0;right:0;bottom:9%;font:600 clamp(9px,2.4vw,14px)/1 'Cormorant Garamond',serif;letter-spacing:.12em;color:#efd3ab;z-index:2}
+#daily-track .oracle-result{margin-top:17px;display:grid;grid-template-columns:minmax(86px, .85fr) minmax(0,1.3fr);gap:clamp(13px,3vw,24px);align-items:center;animation:oracleReveal .6s ease both}
+#daily-track .oracle-result-cover{display:block;min-width:0;max-width:220px;border:1px solid #b88ea580;padding:4px;box-shadow:0 6px 18px #08040c9a}
+#daily-track .oracle-result-cover img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+#daily-track .oracle-result-info{min-width:0}
+#daily-track .oracle-result-marker{font:600 11px/1.5 'Cormorant Garamond',serif;letter-spacing:.12em;color:#d4b78b;margin:0 0 8px}
+#daily-track .oracle-result-title{font-size:clamp(16px,3vw,24px);line-height:1.45;overflow-wrap:anywhere;letter-spacing:.02em;color:#f4e7ef;margin:8px 0}
+#daily-track .oracle-result-title:focus{outline:none}
+#daily-track .oracle-message{font-size:12px;line-height:1.9;color:#ead1e9;padding-left:10px;border-left:1px solid #c5a57e;margin:10px 0}
+#daily-track .oracle-quote{font-size:11px;line-height:1.8;margin:8px 0}
+#daily-track .oracle-result-info .discover-link{display:inline-block;color:#dbc9dd;margin-top:5px}
+@keyframes oracleReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:525px){#daily-track.oracle-room{padding:16px 12px}#daily-track .oracle-deck{max-width:340px;gap:9px}#daily-track .oracle-card-frame{inset:6px}#daily-track .oracle-card{padding:3px}#daily-track .oracle-result{grid-template-columns:minmax(75px,.6fr) minmax(0,1fr);align-items:start;gap:12px}#daily-track .oracle-result-info .stream-actions{gap:5px}#daily-track .oracle-result-info .stream-btn{font-size:10px;padding:6px 7px;min-height:38px}}
+@media(max-width:340px){#daily-track .oracle-result{grid-template-columns:1fr}#daily-track .oracle-result-cover{max-width:160px;margin:auto}}
+@media(prefers-reduced-motion:reduce){#daily-track .oracle-card{transition:none}#daily-track .oracle-card:hover,#daily-track .oracle-card:focus-visible{transform:none}#daily-track .oracle-result{animation:none}}
