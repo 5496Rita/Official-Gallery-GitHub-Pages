@@ -1,0 +1,42 @@
+/* SOUL RESONANCE / SOUL MIRROR: artwork-forward, scoped detail-page panels. */
+#soul-resonance[hidden]{display:none!important}
+#soul-resonance{box-sizing:border-box;position:relative;isolation:isolate;min-width:0;width:100%;margin:clamp(28px,5vw,64px) auto;padding:clamp(17px,3.6vw,37px);border:1px solid #b695bb4d;background:radial-gradient(ellipse at 7% 0,#42244356,transparent 65%),radial-gradient(ellipse at 96% 0,#30294b69,transparent 64%),linear-gradient(155deg,#190e20,#100a17 72%);color:#f1e7f1;box-shadow:inset 0 0 42px #08030d5c}
+#soul-resonance .sr-ornament{margin:0 0 8px}
+#soul-resonance .sr-ornament h2{white-space:normal;text-align:center;letter-spacing:.12em;font-size:clamp(17px,2.7vw,27px);line-height:1.4}
+#soul-resonance .sr-subtitle{font-size:clamp(11px,1.8vw,13px);letter-spacing:.08em;color:#cdb9ce;text-align:center;margin:0 0 clamp(18px,3vw,30px);line-height:1.8}
+#soul-resonance .sr-artist-rita{--sr-accent:#d8b6e4;--sr-accent-line:#b18cc66b;--sr-tint:#4c2e6466}
+#soul-resonance .sr-artist-croveil{--sr-accent:#e2a9b4;--sr-accent-line:#b87c936b;--sr-tint:#54253b66}
+#soul-resonance .sr-focus{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(14px,3vw,30px);align-items:center;border:1px solid var(--sr-accent-line);border-left:3px solid var(--sr-accent);padding:clamp(12px,2.5vw,20px);margin:0 0 clamp(17px,3vw,27px);background:linear-gradient(125deg,var(--sr-tint),#1a1224 78%);min-width:0}
+#soul-resonance .sr-current-artist{font-size:11px;color:var(--sr-accent);line-height:1.5;margin:0 0 8px;overflow-wrap:anywhere}
+#soul-resonance .sr-field-label,#soul-resonance .sr-match-label{display:block;color:#c9b5ca;font:500 11px/1.5 'Noto Serif JP',serif;margin:0 0 6px;letter-spacing:.03em}
+#soul-resonance .sr-select{display:block;box-sizing:border-box;max-width:100%;min-height:42px;width:100%;background:#1a1023;color:#f7eaf6;border:1px solid var(--sr-accent-line);border-radius:2px;padding:9px 30px 9px 10px;cursor:pointer;font:500 14px/1.4 'Noto Serif JP',serif;color-scheme:dark}
+#soul-resonance .sr-select:focus-visible,#soul-resonance .sr-track-card:focus-visible{outline:2px solid #ebcee9;outline-offset:3px}
+#soul-resonance .sr-focus-meta,#soul-resonance .sr-focus-themes{min-width:0}
+#soul-resonance .sr-focus-tags,#soul-resonance .sr-card-tags{display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0}
+#soul-resonance .sr-tag{display:inline-block;max-width:100%;overflow-wrap:anywhere;color:var(--sr-accent,#dbc0df);font-size:10px;line-height:1.55;letter-spacing:.02em}
+#soul-resonance .sr-focus-tags .sr-tag{border:1px solid var(--sr-accent-line);padding:4px 8px;font-size:11px;background:#130b1b99}
+#soul-resonance .sr-empty-tags{color:#b7a4b7;font-size:11px}
+#soul-resonance .sr-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,25px);align-items:start}
+#soul-resonance .sr-panel{position:relative;min-width:0;border:1px solid var(--sr-accent-line);background:linear-gradient(145deg,var(--sr-tint),#100b17 54%);padding:clamp(10px,1.8vw,18px)}
+#soul-resonance .sr-panel::before{content:"";position:absolute;inset:-1px 17% auto;height:1px;background:linear-gradient(90deg,transparent,var(--sr-accent),transparent);pointer-events:none}
+#soul-resonance .sr-panel-head{min-width:0;margin:0 0 12px;padding:3px 1px 11px;border-bottom:1px solid var(--sr-accent-line)}
+#soul-resonance .sr-panel-kicker{font:600 11px/1.35 'Cormorant Garamond',Georgia,serif;color:var(--sr-accent);letter-spacing:.16em;margin:0 0 4px}
+#soul-resonance .sr-panel-title{margin:0 0 5px;font-size:clamp(16px,2vw,21px);line-height:1.45;letter-spacing:.035em;color:#f4e5f0;font-weight:500}
+#soul-resonance .sr-panel-artist{font:500 12px/1.4 'Noto Serif JP',serif;color:var(--sr-accent);margin:0}
+#soul-resonance .sr-card-list{display:grid;gap:8px;min-width:0}
+#soul-resonance .sr-track-card{display:grid;min-width:0;grid-template-columns:clamp(50px,6vw,73px) minmax(0,1fr) 12px;gap:clamp(8px,1.5vw,12px);align-items:center;text-decoration:none!important;color:#f3e8f3!important;border:1px solid #c0a4c337;background:#170f1fc9;padding:9px;transition:border-color .18s,background .18s}
+#soul-resonance .sr-track-card:hover{border-color:var(--sr-accent);background:var(--sr-tint)}
+#soul-resonance .sr-cover{box-sizing:border-box;display:block;min-width:0;width:100%;aspect-ratio:1;overflow:hidden;border:1px solid #c0a4c333;background:#24152d}
+#soul-resonance .sr-cover img{display:block;width:100%;height:100%;object-fit:contain;max-width:100%}
+#soul-resonance .sr-cover-fallback{display:grid;place-items:center;color:var(--sr-accent);font-size:24px}
+#soul-resonance .sr-card-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+#soul-resonance .sr-track-title{display:block;font-size:clamp(12px,1.8vw,15px);line-height:1.45;font-weight:600;overflow-wrap:anywhere}
+#soul-resonance .sr-album-title{display:block;font-size:10px;color:#c2aec4;line-height:1.45;overflow-wrap:anywhere}
+#soul-resonance .sr-card-match{color:#b7a0b8;font-size:10px;line-height:1.45;margin-top:3px}
+#soul-resonance .sr-card-tags{gap:2px 7px}
+#soul-resonance .sr-arrow{color:var(--sr-accent);font-size:14px;line-height:1}
+#soul-resonance .sr-empty{padding:12px 5px;color:#c7b2c8;font-size:12px;line-height:1.85;margin:0}
+#soul-resonance .sr-visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:800px){#soul-resonance .sr-panels{grid-template-columns:1fr}#soul-resonance .sr-focus{grid-template-columns:1fr;gap:12px}#soul-resonance .sr-track-card{grid-template-columns:64px minmax(0,1fr) 12px}}
+@media(max-width:480px){#soul-resonance{padding:14px 10px;margin:27px auto}#soul-resonance .sr-panel{padding:10px 8px}#soul-resonance .sr-focus{padding:12px 9px}#soul-resonance .sr-track-card{grid-template-columns:52px minmax(0,1fr) 11px;gap:8px;padding:8px}#soul-resonance .sr-panel-kicker{letter-spacing:.09em}#soul-resonance .sr-select{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#soul-resonance .sr-track-card{transition:none}}

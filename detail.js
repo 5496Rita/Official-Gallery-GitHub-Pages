@@ -300,6 +300,7 @@
   const mobilePlayButtons = [...document.querySelectorAll('.mobile-track-play')];
   const mobileSeekBars = [...document.querySelectorAll('.mobile-track-seek')];
   const mobileTimeLabels = [...document.querySelectorAll('.mobile-track-time')];
+  let resonance = null;
 
   const focusLyricHit = (root, smooth = true) => {
     const hit = root?.querySelector?.('[data-lyric-hit]');
@@ -333,6 +334,7 @@
     viewerScroll.innerHTML = renderLyricsBody(track, highlightQuery);
     viewerScroll.scrollTop = 0;
     addTrackStream(viewer,index);
+    try { resonance?.select(index); } catch (_) { /* Keep lyric controls independent. */ }
     if (highlightQuery) requestAnimationFrame(() => focusLyricHit(viewerScroll));
 
     if (!prefersReducedMotion) {
@@ -673,6 +675,21 @@
   });
 
   updateTrackControls(initialTrackIndex, true);
+  // The recommendation panel follows the selected lyric on desktop and
+  // the most recently opened lyric on mobile. It never starts playback.
+  try {
+    resonance = window.GallerySoulResonance?.mount({
+      root: $('#soul-resonance'), albums: normalized, album, tracks,
+      selectedIndex: initialTrackIndex, from
+    });
+    document.querySelectorAll('.mobile-lyric-toggle').forEach((details, trackIndex) => {
+      details.addEventListener('toggle', () => {
+        if (details.open && window.matchMedia('(max-width:760px)').matches) {
+          try { resonance?.select(trackIndex); } catch (_) {}
+        }
+      });
+    });
+  } catch (_) { /* Recommendations must never block the existing detail page. */ }
   // Pre-initialize the YouTube IFrame API so mobile taps can call playVideo()
   // synchronously inside the user gesture instead of after awaiting API loading.
   if (embedUrl) ensurePlayer().catch(() => {});
